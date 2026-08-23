@@ -177,11 +177,79 @@ body.light .sidebar-footer{border-color:#ddd9e8}
 .about-section h3{margin:0 0 10px}
 .about-section p{margin:0;color:#aaa6b7;line-height:1.6}
 
+
+.tool-section{
+  margin-top:28px;
+  padding:26px;
+  border:1px solid #211f36;
+  border-radius:14px;
+  background:#0b0b19;
+}
+.tool-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.tool-heading h2{margin:4px 0 8px;font-size:28px}
+.tool-heading p{margin:0;color:#aaa6b7}
+.eyebrow{font-size:11px;letter-spacing:1.4px;color:#a942ff;font-weight:800}
+.pro-pill{
+  padding:8px 12px;border-radius:999px;
+  background:rgba(139,44,255,.12);border:1px solid #4c2773;color:#c05cff;
+  font-size:11px;font-weight:800;white-space:nowrap;
+}
+.audio-upload{
+  margin-top:22px;padding:34px;text-align:center;border:1px dashed #7131bb;
+  border-radius:13px;background:#0d0d1d;cursor:pointer;transition:.2s;
+}
+.audio-upload:hover,.audio-upload.drag{border-color:#a93cff;background:rgba(139,44,255,.07)}
+.audio-upload h3{margin:0;font-size:18px}
+.audio-upload p{margin:8px 0 16px;color:#aaa6b7}
+.audio-upload small{display:block;margin-top:12px;color:#858193}
+.audio-result{display:none;margin-top:18px}
+.audio-file-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px}
+.audio-file-head h3{margin:5px 0 0;font-size:19px;word-break:break-all}
+.overall{padding:8px 12px;border-radius:8px;font-size:13px;font-weight:800}
+.overall.good{background:#14351f;color:#66e29a}
+.overall.warn{background:#3b2c0e;color:#ffc85c}
+.overall.bad{background:#3b171b;color:#ff7f8a}
+.overall.neutral{background:#211f31;color:#aaa6b7}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.check-item{
+  display:flex;align-items:flex-start;gap:12px;padding:14px;
+  border:1px solid #211f36;border-radius:10px;background:#0d0d1c;
+}
+.check-icon{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:900}
+.check-item.good .check-icon{background:#14351f;color:#66e29a}
+.check-item.warn .check-icon{background:#3b2c0e;color:#ffc85c}
+.check-item.bad .check-icon{background:#3b171b;color:#ff7f8a}
+.check-label{font-size:13px;color:#858193}
+.check-value{margin-top:3px;font-weight:700;font-size:14px}
+.pro-fix-card{
+  margin-top:14px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  border:1px solid #4c2773;border-radius:12px;
+  background:linear-gradient(100deg,rgba(102,26,170,.18),rgba(139,44,255,.06));
+}
+.pro-fix-card h3{margin:5px 0 5px}
+.pro-fix-card p{margin:0;color:#aaa6b7;font-size:13px;line-height:1.5;max-width:620px}
+.pro-fix-button{
+  flex:none;border:0;border-radius:9px;padding:12px 18px;
+  background:linear-gradient(90deg,#7621df,#a238ff);color:#fff;font-weight:800;cursor:pointer;
+}
+body.light .tool-section,body.light .audio-upload,body.light .check-item{background:#fff;border-color:#ddd9e8}
+body.light .audio-upload{border-color:#b68be0}
+body.light .pro-fix-card{border-color:#cbb0e7;background:#f8f3ff}
+
+
+.bitrate-note{
+  margin-top:12px;color:#858193;font-size:12px;line-height:1.45;
+}
+
 @media(max-width:900px){
   .sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px);padding:35px 25px}
   h1{font-size:38px}.cover-art{width:120px;height:120px;font-size:55px}
 }
 @media(max-width:700px){
+  .tool-heading,.audio-file-head,.pro-fix-card{display:block}
+  .pro-pill,.overall{display:inline-block;margin-top:14px}
+  .checks{grid-template-columns:1fr}
+  .pro-fix-button{margin-top:16px;width:100%}
   .sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid #1b1a2b}
   .app{display:block}.main{margin-left:0;width:100%;padding:25px 16px}
   .brand{padding-bottom:15px}.nav{display:grid;grid-template-columns:1fr 1fr}.pro,.sidebar-footer{display:none}
@@ -200,6 +268,7 @@ body.light .sidebar-footer{border-color:#ddd9e8}
 
     <nav class="nav">
       <button class="active" data-section="cover">⌂ &nbsp; Cover Resizer</button>
+      <button data-section="audio">♫ &nbsp; Audio Checker</button>
       <button data-section="how">❔ &nbsp; How it works</button>
       <button data-section="features">☆ &nbsp; Features</button>
       <button data-section="about">ⓘ &nbsp; About</button>
@@ -272,6 +341,48 @@ body.light .sidebar-footer{border-color:#ddd9e8}
           <p>Images are processed directly in your browser. We never upload or store your files.</p>
         </div>
       </div>
+
+
+      <section class="tool-section" id="audioSection">
+        <div class="tool-heading">
+          <div>
+            <div class="eyebrow">NEW TOOL</div>
+            <h2>🎧 Audio Checker</h2>
+            <p>Check your song before sending it to a distributor.</p>
+          </div>
+          <div class="pro-pill">♛ PRO FIXES</div>
+        </div>
+
+        <div class="audio-upload" id="audioUpload">
+          <div class="upload-icon">♫</div>
+          <h3>Upload your audio</h3>
+          <p>Drag &amp; drop or choose an MP3, WAV or FLAC file</p>
+          <button type="button" class="choose" id="audioChooseBtn">Choose Audio</button>
+          <small>Files are checked directly in your browser.</small>
+          <input id="audioFile" type="file" accept=".mp3,.wav,.flac,audio/mpeg,audio/wav,audio/flac">
+        </div>
+
+        <div class="audio-result" id="audioResult">
+          <div class="audio-file-head">
+            <div>
+              <div class="eyebrow">ANALYSIS</div>
+              <h3 id="audioFileName">Your song</h3>
+            </div>
+            <div id="audioOverall" class="overall neutral">Waiting</div>
+          </div>
+
+          <div class="checks" id="audioChecks"></div>
+
+          <div class="pro-fix-card">
+            <div>
+              <div class="pro-title">♛ ArtistCover PRO</div>
+              <h3>Find a problem → fix it automatically</h3>
+              <p>PRO will be designed to convert, resample and prepare files when the checker finds something that needs fixing.</p>
+            </div>
+            <button type="button" class="pro-fix-button" id="proFixButton">Unlock PRO</button>
+          </div>
+        </div>
+      </section>
 
       <div class="about-section" id="aboutSection">
         <h3>About ArtistCover</h3>
@@ -389,6 +500,7 @@ download.addEventListener("click", () => {
 // Sidebar navigation.
 const sections = {
   cover: document.getElementById("coverSection"),
+  audio: document.getElementById("audioSection"),
   how: document.getElementById("howSection"),
   features: document.getElementById("featuresSection"),
   about: document.getElementById("aboutSection")
@@ -402,7 +514,9 @@ navButtons.forEach(button => {
     const section = sections[button.dataset.section];
     if(section) {
       section.scrollIntoView({ behavior: "smooth", block: "center" });
-      if(button.dataset.section === "how"){
+      if(button.dataset.section === "audio"){
+        status.textContent = "Upload an MP3, WAV, or FLAC to analyze basic technical details.";
+      } else if(button.dataset.section === "how"){
         status.textContent = "Your files are processed locally in your browser — they are not uploaded.";
       } else if(button.dataset.section === "features"){
         status.textContent = "ArtistCover currently includes the 3000 × 3000 cover resizer. More tools are coming.";
@@ -413,6 +527,239 @@ navButtons.forEach(button => {
       }
     }
   });
+});
+
+
+// Audio Checker
+const audioFile = document.getElementById("audioFile");
+const audioUpload = document.getElementById("audioUpload");
+const audioChooseBtn = document.getElementById("audioChooseBtn");
+const audioResult = document.getElementById("audioResult");
+const audioFileName = document.getElementById("audioFileName");
+const audioOverall = document.getElementById("audioOverall");
+const audioChecks = document.getElementById("audioChecks");
+const proFixButton = document.getElementById("proFixButton");
+
+function formatBytes(bytes){
+  if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+  return (bytes/(1024*1024)).toFixed(1) + " MB";
+}
+
+function addCheck(label, value, state){
+  const icon = state === "good" ? "✓" : state === "warn" ? "!" : "×";
+  const div = document.createElement("div");
+  div.className = "check-item " + state;
+  div.innerHTML =
+    '<div class="check-icon">'+icon+'</div>' +
+    '<div><div class="check-label">'+label+'</div>' +
+    '<div class="check-value">'+value+'</div></div>';
+  audioChecks.appendChild(div);
+}
+
+function parseWav(arrayBuffer){
+  const view = new DataView(arrayBuffer);
+  if(view.byteLength < 44 ||
+     view.getUint32(0,false) !== 0x52494646 ||
+     view.getUint32(8,false) !== 0x57415645) return null;
+
+  let offset = 12;
+  let sampleRate = null, bitDepth = null, channels = null;
+
+  while(offset + 8 <= view.byteLength){
+    const id = view.getUint32(offset,false);
+    const size = view.getUint32(offset+4,true);
+
+    if(id === 0x666d7420 && offset + 24 <= view.byteLength){
+      channels = view.getUint16(offset+10,true);
+      sampleRate = view.getUint32(offset+12,true);
+      bitDepth = view.getUint16(offset+22,true);
+      break;
+    }
+
+    offset += 8 + size + (size % 2);
+  }
+
+  return {sampleRate, bitDepth, channels};
+}
+
+function bitrateFromFile(file, duration){
+  if(!Number.isFinite(duration) || duration <= 0) return null;
+
+  // Average bitrate in kbps. This works for compressed files such as MP3/FLAC
+  // and also reports the PCM data rate for WAV files.
+  return (file.size * 8) / duration / 1000;
+}
+
+function bitrateState(kbps){
+  if(!Number.isFinite(kbps)) return "warn";
+  return kbps >= 320 ? "good" : "bad";
+}
+
+function analyzeAudio(file){
+  audioFileName.textContent = file.name;
+  audioChecks.innerHTML = "";
+  audioResult.style.display = "block";
+  audioOverall.className = "overall neutral";
+  audioOverall.textContent = "Analyzing…";
+
+  const ext = file.name.split(".").pop().toLowerCase();
+  const checks = [];
+  const isWav = ext === "wav";
+  const isMp3 = ext === "mp3";
+  const isFlac = ext === "flac";
+
+  checks.push({
+    label:"Format",
+    value: ext.toUpperCase(),
+    state: ["wav","mp3","flac"].includes(ext) ? "good" : "bad"
+  });
+
+  checks.push({
+    label:"File size",
+    value: formatBytes(file.size),
+    state: file.size <= 200*1024*1024 ? "good" : "warn"
+  });
+
+  const audio = document.createElement("audio");
+  audio.preload = "metadata";
+
+  audio.onloadedmetadata = () => {
+    const duration = audio.duration;
+
+    checks.push({
+      label:"Duration",
+      value: Number.isFinite(duration)
+        ? Math.floor(duration/60)+":"+String(Math.floor(duration%60)).padStart(2,"0")
+        : "Could not read",
+      state: Number.isFinite(duration) && duration > 0 ? "good" : "warn"
+    });
+
+    const kbps = bitrateFromFile(file, duration);
+
+    if(kbps !== null){
+      checks.push({
+        label:"Average bitrate",
+        value: Math.round(kbps) + " kbps",
+        state: bitrateState(kbps)
+      });
+    } else {
+      checks.push({
+        label:"Bitrate",
+        value:"Could not calculate",
+        state:"warn"
+      });
+    }
+
+    if(isWav){
+      file.arrayBuffer().then(buffer => {
+        const wav = parseWav(buffer);
+
+        if(wav){
+          checks.push({
+            label:"Sample rate",
+            value: wav.sampleRate ? (wav.sampleRate/1000).toFixed(1)+" kHz" : "Unknown",
+            state: wav.sampleRate >= 44100 ? "good" : "warn"
+          });
+
+          checks.push({
+            label:"Bit depth",
+            value: wav.bitDepth ? wav.bitDepth+"-bit" : "Unknown",
+            state: wav.bitDepth >= 16 ? "good" : "warn"
+          });
+
+          checks.push({
+            label:"Channels",
+            value: wav.channels === 2 ? "Stereo" :
+                   wav.channels === 1 ? "Mono" :
+                   (wav.channels || "Unknown"),
+            state: wav.channels === 2 ? "good" : "warn"
+          });
+        }
+
+        renderAudioChecks(checks);
+      });
+    } else {
+      checks.push({
+        label:"Technical details",
+        value: isMp3
+          ? "MP3 detected — bitrate above is the file's average bitrate"
+          : isFlac
+            ? "FLAC detected — lossless format"
+            : "Unknown audio format",
+        state: isFlac || isMp3 ? "good" : "warn"
+      });
+
+      renderAudioChecks(checks);
+    }
+  };
+
+  audio.onerror = () => {
+    // If the browser can't decode metadata, still show the checks we can make.
+    checks.push({
+      label:"Bitrate",
+      value:"Could not calculate — browser could not read duration",
+      state:"warn"
+    });
+    renderAudioChecks(checks);
+  };
+
+  audio.src = URL.createObjectURL(file);
+}
+
+function renderAudioChecks(checks){
+  audioChecks.innerHTML = "";
+  checks.forEach(c => addCheck(c.label, c.value, c.state));
+
+  const hasBad = checks.some(c => c.state === "bad");
+  const hasWarn = checks.some(c => c.state === "warn");
+
+  audioOverall.className = "overall " + (
+    hasBad ? "bad" : hasWarn ? "warn" : "good"
+  );
+
+  audioOverall.textContent =
+    hasBad ? "Needs fixing" :
+    hasWarn ? "Check recommended" :
+    "Looks good";
+
+  // Add a clear explanation below the checks.
+  const note = document.createElement("div");
+  note.className = "bitrate-note";
+  note.textContent =
+    "ArtistCover's current quality rule: average bitrate must be at least 320 kbps to pass.";
+  audioChecks.parentElement.appendChild(note);
+}
+
+audioChooseBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  audioFile.click();
+});
+
+audioUpload.addEventListener("click", e => {
+  if(e.target !== audioChooseBtn) audioFile.click();
+});
+
+audioFile.addEventListener("change", () => {
+  if(audioFile.files.length) analyzeAudio(audioFile.files[0]);
+});
+
+audioUpload.addEventListener("dragover", e => {
+  e.preventDefault();
+  audioUpload.classList.add("drag");
+});
+
+audioUpload.addEventListener("dragleave", () => {
+  audioUpload.classList.remove("drag");
+});
+
+audioUpload.addEventListener("drop", e => {
+  e.preventDefault();
+  audioUpload.classList.remove("drag");
+  if(e.dataTransfer.files.length) analyzeAudio(e.dataTransfer.files[0]);
+});
+
+proFixButton.addEventListener("click", () => {
+  alert("PRO fixing is planned for the next version. The checker is free; automatic fixing will be a premium feature.");
 });
 
 // Dark/light theme toggle.
